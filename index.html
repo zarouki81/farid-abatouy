@@ -1,4 +1,35 @@
-<!DOCTYPE html>
+<script>
+    // إذا كنت تريد أن تكون مواقيت الصلاة مطابقة لهذا التاريخ تحديداً (7 مارس 2027) 
+    // يمكنك استخدام هذا الرابط بدلاً من الرابط القديم:
+    // const apiUrl = 'https://api.aladhan.com/v1/timingsByCity/07-03-2027?city=Rabat&country=Morocco&method=3';
+    
+    const apiUrl = 'https://api.aladhan.com/v1/timingsByCity?city=Rabat&country=Morocco&method=3';
+
+    fetch(apiUrl)
+        .then(response => response.json())
+        .then(data => {
+            if (data.code === 200) {
+                const timings = data.data.timings;
+
+                // تم التعديل هنا لتثبيت التاريخين الميلادي والهجري
+                document.getElementById('gregorian-date').textContent = '7 مارس 2027';
+                document.getElementById('hijri-date').textContent = '17 رمضان 1447';
+
+                document.getElementById('fajr').textContent = timings.Fajr;
+                document.getElementById('sunrise').textContent = timings.Sunrise;
+                document.getElementById('dhuhr').textContent = timings.Dhuhr;
+                document.getElementById('asr').textContent = timings.Asr;
+                document.getElementById('maghrib').textContent = timings.Maghrib;
+                document.getElementById('isha').textContent = timings.Isha;
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            }
+        })
+        .catch(error => {
+            document.getElementById('loading').textContent = 'يرجى التحقق من الاتصال بالإنترنت.';
+        });
+</script><!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -270,3 +301,4 @@
 
 </body>
 </html>
+
