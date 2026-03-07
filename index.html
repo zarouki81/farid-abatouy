@@ -8,55 +8,95 @@
         body { 
             background-color: #002b24; 
             display: flex; justify-content: center; align-items: center; 
-            min-height: 100vh; margin: 0; font-family: Arial, sans-serif;
+            min-height: 100vh; margin: 0; font-family: 'Arial', sans-serif;
+            padding: 20px;
         }
         .card {
-            width: 350px; background: linear-gradient(135deg, var(--emerald), #00332a);
-            border: 3px solid var(--gold); border-radius: 15px; padding: 25px;
-            text-align: center; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 380px; background: linear-gradient(135deg, var(--emerald), #00332a);
+            border: 3px solid var(--gold); border-radius: 20px; padding: 25px;
+            text-align: center; color: white; box-shadow: 0 15px 35px rgba(0,0,0,0.6);
         }
-        h2 { color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 10px; }
-        .date { margin: 15px 0; color: #eee; }
-        .hijri { color: var(--gold); font-weight: bold; display: block; font-size: 1.2em; }
+        h2 { color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-top: 0; }
+        
+        .islamic-text {
+            background: rgba(0, 0, 0, 0.2);
+            border-right: 3px solid var(--gold);
+            padding: 10px; margin: 15px 0;
+            font-size: 0.9em; font-style: italic; line-height: 1.6;
+            text-align: right;
+        }
+
+        .date { margin: 15px 0; }
+        .hijri { color: var(--gold); font-weight: bold; display: block; font-size: 1.3em; }
+        .gregorian { font-size: 0.9em; opacity: 0.8; }
+
         .prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-        .prayer-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); padding: 10px; border-radius: 8px; }
-        .label { color: var(--gold); font-size: 0.8em; display: block; }
-        .time { font-size: 1.1em; font-weight: bold; }
+        .prayer-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 175, 55, 0.2); padding: 10px; border-radius: 10px; }
+        .label { color: var(--gold); font-size: 0.8em; display: block; margin-bottom: 3px; }
+        .time { font-size: 1.2em; font-weight: bold; }
+        
+        .footer { font-size: 0.75em; margin-top: 20px; opacity: 0.6; color: var(--gold); }
     </style>
 </head>
 <body>
 
 <div class="card">
-    <h2>مواقيت الصلاة بالرباط</h2>
+    <h2>مواقيت الصلاة</h2>
+    
+    <div id="quran-verse" class="islamic-text"></div>
+    <div id="hadith-text" class="islamic-text" style="border-right-color: #fff;"></div>
+
     <div class="date">
         <span id="hijri" class="hijri">جاري التحميل...</span>
-        <span id="gregorian"></span>
+        <span id="gregorian" class="gregorian"></span>
     </div>
-    <div id="prayers" class="prayer-grid">
-        </div>
-    <p style="font-size: 0.7em; margin-top: 20px; opacity: 0.6;">توقيت غرينتش (GMT)</p>
+
+    <div id="prayers" class="prayer-grid"></div>
+    
+    <div class="footer">الرباط، المغرب | توقيت غرينتش (GMT)</div>
 </div>
 
 <script>
-    // جلب البيانات من API موثوق لمواقيت الصلاة
-    async function getPrayerTimes() {
-        const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Rabat&country=Morocco&method=3');
-        const data = await res.json();
-        const timings = data.data.timings;
-        const date = data.data.date;
+    // قائمة ببعض الآيات والأحاديث للعرض العشوائي
+    const verses = [
+        "﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾",
+        "﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾",
+        "﴿وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ﴾"
+    ];
+    const ahadith = [
+        "قال ﷺ: «جُعِلَتْ قُرَّةُ عَيْنِي فِي الصَّلَاةِ»",
+        "قال ﷺ: «أَحَبُّ الأَعْمَالِ إِلَى اللهِ الصَّلاةُ لِوَقْتِهَا»",
+        "قال ﷺ: «عليك بكثرة السجود لله»"
+    ];
 
-        document.getElementById('hijri').innerText = `${date.hijri.day} ${date.hijri.month.ar} ${date.hijri.year} هـ`;
-        document.getElementById('gregorian').innerText = date.gregorian.date;
+    async function updateData() {
+        // اختيار آية وحديث عشوائياً
+        document.getElementById('quran-verse').innerText = verses[Math.floor(Math.random() * verses.length)];
+        document.getElementById('hadith-text').innerText = ahadith[Math.floor(Math.random() * ahadith.length)];
 
-        const prayers = { "الفجر": timings.Fajr, "الشروق": timings.Sunrise, "الظهر": timings.Dhuhr, "العصر": timings.Asr, "المغرب": timings.Maghrib, "العشاء": timings.Isha };
-        
-        let html = '';
-        for (const [name, time] of Object.entries(prayers)) {
-            html += `<div class="prayer-item"><span class="label">${name}</span><span class="time">${time}</span></div>`;
+        // جلب مواقيت الصلاة
+        try {
+            const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Rabat&country=Morocco&method=3');
+            const data = await res.json();
+            const timings = data.data.timings;
+            const date = data.data.date;
+
+            document.getElementById('hijri').innerText = `${date.hijri.day} ${date.hijri.month.ar} ${date.hijri.year} هـ`;
+            document.getElementById('gregorian').innerText = date.gregorian.date;
+
+            const prayers = { "الفجر": timings.Fajr, "الشروق": timings.Sunrise, "الظهر": timings.Dhuhr, "العصر": timings.Asr, "المغرب": timings.Maghrib, "العشاء": timings.Isha };
+            
+            let html = '';
+            for (const [name, time] of Object.entries(prayers)) {
+                html += `<div class="prayer-item"><span class="label">${name}</span><span class="time">${time}</span></div>`;
+            }
+            document.getElementById('prayers').innerHTML = html;
+        } catch (error) {
+            console.error("خطأ في جلب البيانات");
         }
-        document.getElementById('prayers').innerHTML = html;
     }
-    getPrayerTimes();
+
+    updateData();
 </script>
 
 </body>
