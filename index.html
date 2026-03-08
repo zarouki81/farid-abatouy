@@ -1,164 +1,183 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تقويم السبت 7 مارس - farid_abattouy</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>التقويم اليومي - أوقات الصلاة</title>
     <style>
         :root {
-            --gold-light: #f1d27b;
-            --gold-dark: #b8860b;
-            --deep-green: #042f2e;
-            --glass: rgba(0, 0, 0, 0.45);
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --bg-overlay: rgba(255, 255, 255, 0.92);
         }
-
         body {
-            margin: 0;
-            padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                        url('https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2070&auto=format&fit=crop'); 
+            /* خلفية إسلامية من الإنترنت */
+            background-image: url('https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?q=80&w=1920&auto=format&fit=crop'); 
             background-size: cover;
             background-position: center;
-            height: 100vh;
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 20px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            color: white;
+            min-height: 100vh;
         }
-
-        .card {
-            width: 85%;
-            max-width: 400px;
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 30px;
-            padding: 30px 20px;
+        .container {
+            background: var(--bg-overlay);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             text-align: center;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
-            border-top: 4px solid var(--gold-dark);
+            backdrop-filter: blur(5px);
         }
-
-        .social-header {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 25px;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--gold-light);
-        }
-
-        .social-header i {
-            color: white;
-            font-size: 1.4rem;
-            transition: 0.3s;
-        }
-
-        .date-container {
-            margin-bottom: 25px;
-        }
-
-        .gregorian-big {
-            font-size: 1.6rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        .hijri-sub {
-            font-size: 1.3rem;
-            color: var(--gold-light);
-            background: rgba(184, 134, 11, 0.2);
-            padding: 5px 15px;
-            border-radius: 20px;
-            display: inline-block;
-        }
-
-        .prayer-table {
+        h1 { color: var(--primary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block;}
+        h2, h3 { color: var(--primary-color); }
+        .date-display { font-size: 1.3em; margin-bottom: 20px; font-weight: bold; color: var(--accent-color); }
+        .prayer-times {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
             margin: 25px 0;
         }
-
-        .prayer-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 12px 5px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .prayer-item span { display: block; }
-        .p-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
-        .p-val { font-weight: bold; font-size: 1.1rem; color: var(--gold-light); }
-
-        .wisdom-box {
-            text-align: right;
+        .prayer-card {
+            background: #ffffff;
             padding: 15px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 15px;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            border-right: 3px solid var(--gold-light);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #3498db;
+            transition: transform 0.2s;
         }
-
-        .wisdom-box strong { color: var(--gold-light); }
-        
-        .quran-ref {
-            font-size: 0.85rem;
-            color: #ccc;
-            display: block;
-            margin-top: 5px;
+        .prayer-card:hover { transform: translateY(-3px); }
+        .prayer-name { font-weight: bold; margin-bottom: 8px; font-size: 1.1em;}
+        .prayer-time { font-size: 1.3em; color: #e74c3c; font-weight: bold;}
+        .content-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #fdfbf7;
+            border-right: 4px solid #f1c40f;
+            border-radius: 8px;
+            text-align: right;
+            line-height: 1.6;
         }
-
-        .location-tag {
-            margin-top: 20px;
-            font-size: 0.8rem;
-            opacity: 0.6;
+        .social-links {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #E1306C;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: opacity 0.3s;
+        }
+        .social-links a:hover { opacity: 0.8; }
+        .social-links img {
+            width: 28px;
+            height: 28px;
+            margin-left: 10px;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="social-header">
-        <i class="fab fa-instagram"></i>
-        <i class="fab fa-facebook"></i>
-        <span>farid_abattouy</span>
+<div class="container">
+    <h1>التقويم اليومي الإسلامي</h1>
+    <div class="date-display" id="currentDate">جاري تحميل التاريخ...</div>
+
+    <h2>أوقات الصلاة - الرباط</h2>
+    <div class="prayer-times" id="prayerTimes">
+        <p>جاري تحميل أوقات الصلاة...</p>
     </div>
 
-    <div class="date-container">
-        <span class="gregorian-big">السبت 7 مارس 2026 م</span>
-        <span class="hijri-sub">17 رمضان 1447 هـ</span>
+    <div class="content-section">
+        <h3>📖 آية اليوم</h3>
+        <p id="dailyAya" style="font-size: 1.1em; color: #34495e; font-weight: 500;">جاري التحميل...</p>
     </div>
 
-    <div class="prayer-table">
-        <div class="prayer-item"><span class="p-label">الفجر</span><span class="p-val">05:27</span></div>
-        <div class="prayer-item"><span class="p-label">الظهر</span><span class="p-val">12:44</span></div>
-        <div class="prayer-item"><span class="p-label">العصر</span><span class="p-val">16:03</span></div>
-        <div class="prayer-item" style="background: rgba(184, 134, 11, 0.15);"><span class="p-label">المغرب</span><span class="p-val">18:30</span></div>
-        <div class="prayer-item"><span class="p-label">العشاء</span><span class="p-val">19:45</span></div>
-        <div class="prayer-item"><span class="p-label">الإمساك</span><span class="p-val">05:17</span></div>
+    <div class="content-section">
+        <h3>📜 حديث اليوم</h3>
+        <p id="dailyHadith" style="font-size: 1.1em; color: #34495e; font-weight: 500;">جاري التحميل...</p>
     </div>
 
-    <div class="wisdom-box">
-        <strong><i class="fas fa-book-open"></i> آية:</strong> "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ"
-        <span class="quran-ref">(سورة البقرة: 183)</span>
-        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
-        <strong><i class="fas fa-heart"></i> حديث:</strong> "لِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا: إِذَا أَفْطَرَ فَرِحَ، وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ"
-    </div>
-
-    <div class="location-tag">
-        <i class="fas fa-map-pin"></i> توقيت الرباط | المملكة المغربية
+    <div class="social-links">
+        <a href="https://www.instagram.com/farid_abattouy?igsh=MXUxejhxdDMxcHhtZg==" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram">
+            للتواصل والمتابعة عبر إنستقرام
+        </a>
     </div>
 </div>
 
+<script>
+    // 1. عرض التاريخ الحالي
+    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString('ar-MA', dateOptions);
+
+    // 2. جلب أوقات الصلاة لمدينة الرباط
+    // نستخدم واجهة Aladhan المجانية والموثوقة
+    fetch('https://api.aladhan.com/v1/timingsByCity?city=Rabat&country=Morocco&method=3')
+        .then(response => response.json())
+        .then(data => {
+            const timings = data.data.timings;
+            const prayerContainer = document.getElementById('prayerTimes');
+            prayerContainer.innerHTML = ''; // تفريغ النص المؤقت
+            
+            const prayers = [
+                { name: 'الفجر', key: 'Fajr' },
+                { name: 'الشروق', key: 'Sunrise' },
+                { name: 'الظهر', key: 'Dhuhr' },
+                { name: 'العصر', key: 'Asr' },
+                { name: 'المغرب', key: 'Maghrib' },
+                { name: 'العشاء', key: 'Isha' }
+            ];
+
+            prayers.forEach(prayer => {
+                prayerContainer.innerHTML += `
+                    <div class="prayer-card">
+                        <div class="prayer-name">${prayer.name}</div>
+                        <div class="prayer-time">${timings[prayer.key]}</div>
+                    </div>
+                `;
+            });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('prayerTimes').innerHTML = '<p>تعذر تحميل أوقات الصلاة. يرجى التأكد من اتصالك بالإنترنت.</p>';
+        });
+
+    // 3. قائمة الآيات والأحاديث
+    const ayas = [
+        "﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ ﴾ [البقرة: 255]",
+        "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾ [الشرح: 6]",
+        "﴿ وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ﴾ [غافر: 60]",
+        "﴿ وَمَا تَفْعَلُوا مِنْ خَيْرٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ ﴾ [البقرة: 215]",
+        "﴿ وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ ۚ ﴾ [الحديد: 4]",
+        "﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾ [البقرة: 152]",
+        "﴿ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴾ [الضحى: 5]"
+    ];
+
+    const hadiths = [
+        "قال رسول الله ﷺ: (خيركم من تعلم القرآن وعلمه). رواه البخاري",
+        "قال رسول الله ﷺ: (الكلمة الطيبة صدقة). متفق عليه",
+        "قال رسول الله ﷺ: (لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجه طلق). رواه مسلم",
+        "قال رسول الله ﷺ: (من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة). رواه مسلم",
+        "قال رسول الله ﷺ: (الدين النصيحة). رواه مسلم",
+        "قال رسول الله ﷺ: (أحب الأعمال إلى الله تعالى أدومها وإن قل). متفق عليه",
+        "قال رسول الله ﷺ: (المسلم من سلم المسلمون من لسانه ويده). متفق عليه"
+    ];
+
+    // اختيار آية وحديث بناءً على اليوم في الشهر لتتغير يومياً تلقائياً
+    const dayOfMonth = new Date().getDate();
+    document.getElementById('dailyAya').innerText = ayas[dayOfMonth % ayas.length];
+    document.getElementById('dailyHadith').innerText = hadiths[dayOfMonth % hadiths.length];
+</script>
 </body>
 </html>
-
-
